@@ -1,0 +1,25 @@
+﻿@page "/Dept"
+<PageTitle>Department Details</PageTitle>
+
+<h3>DeptComponent</h3>
+<h1>DeptID=@SelectedDeptID</h1>
+
+<select class="form form-control" @bind="SelectedDeptID" @bind:event="oninput"  @onchange="LoadDept" >
+    <option value="0">--Select Dept--</option>
+    @foreach (var deptItem in DeptList)
+    {
+        <option value="@deptItem.Id">@deptItem.Name</option>
+    }
+</select>
+<input type="button" class="btn btn-danger" value="Load"@onclick="LoadDept" />
+<br />
+@if (DepartmentObj != null)
+{
+    @DepartmentObj?.Id
+    <br />
+    @DepartmentObj?.Name
+}
+else
+{
+    <h1>Wait ,some...</h1>
+}
