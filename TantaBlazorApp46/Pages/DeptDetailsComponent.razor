@@ -1,0 +1,35 @@
+﻿@page "/Dept/{id:int}"
+<h3>DeptDetailsComponent</h3>
+<h2>@id</h2>
+
+@code {
+    //id work based in  it 
+    //1) decalre property with the same name
+    //2) put attribute [parmeter]
+    [Parameter]//indicator
+    public int id { get; set; }
+    public DeptDetailsComponent()
+    {
+        Console.WriteLine($"1- Constructor id={id}");
+    }
+
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        Console.WriteLine($"2- SetParametersAsync id={id}");
+
+        return base.SetParametersAsync(parameters);
+    }
+
+    protected override void OnParametersSet()
+    {
+        Console.WriteLine($"4- OnParametersSet id={id}");
+
+        base.OnParametersSet();
+    }
+    protected override void OnInitialized()
+    {
+        Console.WriteLine($"3- OnInitialized id={id}");
+
+        base.OnInitialized();
+    }
+}

@@ -1,0 +1,8 @@
+﻿@page "/p1"
+<h3>Parent</h3>
+<Child Message="@ParentMessage"></Child>
+<Child Message="Message2" PRice="10"></Child>
+<input type="text" class="form form-control" @bind-value="ParentMessage"/>
+@code {
+    public string ParentMessage { get; set; }
+}

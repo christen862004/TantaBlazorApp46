@@ -1,0 +1,19 @@
+﻿<div style="border:5px solid red;margin:10px">
+
+    <h3>Child</h3>
+    <h4>@Message</h4>
+    <input type="button" class="btn btn-success" value="Change" @onclick="ChangeMessage"/>
+</div>
+@code {
+    public string Message { get; set; }
+   
+    //Child==>Parent declare event type inf 
+    [Parameter]
+    public EventCallback<string> ChangeMessageEvent { get; set; }
+    
+    public void ChangeMessage()
+    {
+        Message += " ITI";
+        ChangeMessageEvent.InvokeAsync(Message);
+    }
+}

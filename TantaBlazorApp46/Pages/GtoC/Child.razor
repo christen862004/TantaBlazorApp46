@@ -1,0 +1,13 @@
+﻿<div style="border:5px solid red;margin:10px">
+    <h3>Child</h3>
+    <h1>@Price</h1>
+    <h5>@Desc</h5>
+</div>
+@code {
+    //come value at any top level "not from direct parent " 
+    [CascadingParameter(Name ="ProdcutPrice")]//at any level
+    public int Price { get; set; }
+
+    [CascadingParameter(Name = "Description")]//at any level
+    public string Desc { get; set; }
+}

@@ -1,0 +1,12 @@
+﻿@page "/p2"
+<h3>Parent</h3>
+<Child ChangeMessageEvent="ApplyChange"></Child>
+
+<h1>@LocalMessage</h1>
+@code {
+    public string LocalMessage { get; set; }
+    public void ApplyChange(string childMessage)
+    {
+        LocalMessage = childMessage;
+    }
+}

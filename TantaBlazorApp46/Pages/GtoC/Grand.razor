@@ -1,0 +1,11 @@
+﻿@page "/G1"
+<h3>Grand</h3>
+<CascadingValue Name="ProdcutPrice" Value="12">
+    @* <CascadingValue Name="Description" Value="@("hello from parenent")"> *@
+    <CascadingValue Name="Description" Value="LocalMessage">
+        <Parent></Parent>
+    </CascadingValue>
+</CascadingValue>
+@code {
+    public string LocalMessage { get; set; } = "hello";
+}

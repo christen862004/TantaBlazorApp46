@@ -1,0 +1,12 @@
+﻿<div style="border:5px solid red;margin:10px">
+    <h3>Child</h3>
+    <h4>@Message</h4>
+    <h5>@PRice</h5>
+</div>
+@code {
+    [Parameter]//tell give me value 
+    public string Message { get; set; } = "Child MEssage";
+    
+    [Parameter]
+    public int PRice { get; set; }
+}

@@ -1,0 +1,26 @@
+﻿@page "/emps"
+<PageTitle>Employees</PageTitle>
+<h3>AllEmpComponent</h3>
+@if (EmpList != null)
+{
+    <table class="table table-bordered table-hover">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th></th>
+        </tr>
+        @foreach (var item in EmpList)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <a href="/Emps/@item.Id">Details</a>
+                    <a href="/Emps/Edit/@item.Id">Edit</a>
+                </td>
+            </tr>
+        }
+    </table>
+}else{
+    <h1>Wait ...</h1>
+}
